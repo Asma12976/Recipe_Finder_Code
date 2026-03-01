@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder - Find Delicious Recipes</title>
+    <link rel="stylesheet" href="recipe-style.css">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>🍳 Recipe Finder</h1>
+                <p>Discover Amazing Recipes</p>
+            </div>
+            <div class="header-actions">
+                <button id="themeToggle" class="btn-icon" title="Toggle Dark Mode">🌙</button>
+                <button id="favoritesBtn" class="btn-icon" title="View Favorites">❤️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTAINER ===== -->
+    <div class="container">
+        <!-- SEARCH & FILTER SECTION -->
+        <section class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input"
+                    placeholder="Search recipes (e.g., Pasta, Pizza, Biryani)..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="btn-search">🔍 Search</button>
+                <button id="clearBtn" class="btn-clear">Clear</button>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category:</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="Breakfast">🌅 Breakfast</option>
+                        <option value="Lunch">☀️ Lunch</option>
+                        <option value="Dinner">🌙 Dinner</option>
+                        <option value="Dessert">🍰 Dessert</option>
+                        <option value="Snacks">🍪 Snacks</option>
+                        <option value="Beverages">☕ Beverages</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="difficultyFilter">Difficulty:</label>
+                    <select id="difficultyFilter" class="filter-select">
+                        <option value="">All Levels</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="timeFilter">Cook Time:</label>
+                    <select id="timeFilter" class="filter-select">
+                        <option value="">All Times</option>
+                        <option value="15">Under 15 mins</option>
+                        <option value="30">Under 30 mins</option>
+                        <option value="60">Under 1 hour</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortFilter">Sort By:</label>
+                    <select id="sortFilter" class="filter-select">
+                        <option value="name">Name (A-Z)</option>
+                        <option value="time">Cooking Time</option>
+                        <option value="rating">Rating</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- TABS/CATEGORIES -->
+            <div class="category-tabs">
+                <button class="tab-btn active" data-tab="all">All Recipes</button>
+                <button class="tab-btn" data-tab="breakfast">🌅 Breakfast</button>
+                <button class="tab-btn" data-tab="lunch">☀️ Lunch</button>
+                <button class="tab-btn" data-tab="dinner">🌙 Dinner</button>
+                <button class="tab-btn" data-tab="dessert">🍰 Dessert</button>
+                <button class="tab-btn" data-tab="favorites">❤️ Favorites</button>
+            </div>
+
+            <!-- RESULTS INFO -->
+            <div class="results-info">
+                <span id="resultsCount">Showing 10 recipes</span>
+            </div>
+        </section>
+
+        <!-- RECIPES GRID -->
+        <section class="recipes-container" id="recipesContainer">
+            <!-- Recipe cards will be inserted here by JavaScript -->
+        </section>
+    </div>
+
+    <!-- ===== RECIPE DETAIL MODAL ===== -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button id="closeModalBtn" class="btn-close">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="recipe-details-header">
+                    <div class="recipe-emoji" id="recipeEmoji"></div>
+                    <div class="recipe-meta-info">
+                        <div class="meta-stat">
+                            <span class="meta-label">⏱️ Time:</span>
+                            <span id="modalTime"></span>
+                        </div>
+                        <div class="meta-stat">
+                            <span class="meta-label">👥 Servings:</span>
+                            <span id="modalServings"></span>
+                        </div>
+                        <div class="meta-stat">
+                            <span class="meta-label">📊 Difficulty:</span>
+                            <span id="modalDifficulty"></span>
+                        </div>
+                        <div class="meta-stat">
+                            <span class="meta-label">⭐ Rating:</span>
+                            <span id="modalRating"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="printBtn" class="btn-action">🖨️ Print</button>
+                    <button id="favoriteModalBtn" class="btn-action">🤍 Save</button>
+                </div>
+
+                <div class="modal-section">
+                    <h3>📝 Ingredients</h3>
+                    <ul id="modalIngredients" class="ingredients-list">
+                        <!-- Ingredients will be inserted here -->
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>👨‍🍳 Cooking Steps</h3>
+                    <ol id="modalSteps" class="steps-list">
+                        <!-- Steps will be inserted here -->
+                    </ol>
+                </div>
+
+                <div id="modalTips" class="modal-tips">
+                    <!-- Tips will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Link to external JavaScript -->
+    <script src="recipe-script.js"></script>
+</body>
+</html>
